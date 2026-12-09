@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>���� �� | �̴� ���ð�</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="matrix.js"></script>
+<script defer src="art.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div><p class="label">WEBGL MINI GALLERY</p><h1>���� ��<span>.</span></h1></div>
+    <div class="actions"><button id="reset" type="button">���� �ʱ�ȭ</button><button id="view" type="button" aria-pressed="false">ž��� ����</button></div>
+  </header>
+  <div class="layout">
+    <section class="viewport" aria-label="���ð�">
+      <canvas id="gallery" tabindex="0" aria-label="3D ���ð�. WASD�� �̵��ϰ� ����Ű�� �ü��� �����ϴ�."></canvas>
+      <div id="mode" class="mode">1��Ī ����</div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <aside>
+      <section class="panel">
+        <h2>���� ����</h2>
+        <label for="light">���� ��� <output id="lightValue" for="light">1.35</output></label>
+        <input id="light" type="range" min="0" max="2.5" step=".05" value="1.35">
+        <label for="specular">���� �ݻ� ��� <output id="specularValue" for="specular">0.35</output></label>
+        <input id="specular" type="range" min="0" max="1" step=".05" value=".35">
+      </section>
+      <section class="panel info" aria-live="polite">
+        <p id="workNumber" class="label">��ǰ ����</p>
+        <h2 id="workTitle">��ǰ�� �����ϼ���</h2>
+        <p id="workDescription">���ð� �ȿ��� ��ǰ�� Ŭ���ϸ� �̸��� ������ �� �� �־��.</p>
+      </section>
+    </aside>
+  </div>
+  <p class="controls"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> �̵� <span></span><kbd>��</kbd> <kbd>��</kbd> <kbd>��</kbd> <kbd>��</kbd> ���� ȸ�� <span></span>��ǰ Ŭ������ ���� ����</p>
+</main>
+</body>
+</html>
