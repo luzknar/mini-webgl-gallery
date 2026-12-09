@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>���� �� | �̴� ���ð�</title>
+<title>빛의 방 | 미니 전시관</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="matrix.js"></script>
 <script defer src="art.js"></script>
@@ -13,31 +13,31 @@
 <body>
 <main>
   <header class="masthead">
-    <div><p class="label">WEBGL MINI GALLERY</p><h1>���� ��<span>.</span></h1></div>
-    <div class="actions"><button id="reset" type="button">���� �ʱ�ȭ</button><button id="view" type="button" aria-pressed="false">ž��� ����</button></div>
+    <div><p class="label">WEBGL MINI GALLERY</p><h1>빛의 방<span>.</span></h1></div>
+    <div class="actions"><button id="reset" type="button">시점 초기화</button><button id="view" type="button" aria-pressed="false">탑뷰로 보기</button></div>
   </header>
   <div class="layout">
-    <section class="viewport" aria-label="���ð�">
-      <canvas id="gallery" tabindex="0" aria-label="3D ���ð�. WASD�� �̵��ϰ� ����Ű�� �ü��� �����ϴ�."></canvas>
-      <div id="mode" class="mode">1��Ī ����</div>
+    <section class="viewport" aria-label="전시관">
+      <canvas id="gallery" tabindex="0" aria-label="3D 전시관. WASD로 이동하고 방향키로 시선을 돌립니다."></canvas>
+      <div id="mode" class="mode">1인칭 관람</div>
       <p id="error" role="alert" hidden></p>
     </section>
     <aside>
       <section class="panel">
-        <h2>���� ����</h2>
-        <label for="light">���� ��� <output id="lightValue" for="light">1.35</output></label>
+        <h2>조명 설정</h2>
+        <label for="light">광원 밝기 <output id="lightValue" for="light">1.35</output></label>
         <input id="light" type="range" min="0" max="2.5" step=".05" value="1.35">
-        <label for="specular">���� �ݻ� ��� <output id="specularValue" for="specular">0.35</output></label>
+        <label for="specular">재질 반사 계수 <output id="specularValue" for="specular">0.35</output></label>
         <input id="specular" type="range" min="0" max="1" step=".05" value=".35">
       </section>
       <section class="panel info" aria-live="polite">
-        <p id="workNumber" class="label">��ǰ ����</p>
-        <h2 id="workTitle">��ǰ�� �����ϼ���</h2>
-        <p id="workDescription">���ð� �ȿ��� ��ǰ�� Ŭ���ϸ� �̸��� ������ �� �� �־��.</p>
+        <p id="workNumber" class="label">작품 정보</p>
+        <h2 id="workTitle">작품을 선택하세요</h2>
+        <p id="workDescription">전시관 안에서 작품을 클릭하면 이름과 설명을 볼 수 있어요.</p>
       </section>
     </aside>
   </div>
-  <p class="controls"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> �̵� <span></span><kbd>��</kbd> <kbd>��</kbd> <kbd>��</kbd> <kbd>��</kbd> ���� ȸ�� <span></span>��ǰ Ŭ������ ���� ����</p>
+  <p class="controls"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 이동 <span></span><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> 시점 회전 <span></span>작품 클릭으로 정보 보기</p>
 </main>
 </body>
 </html>

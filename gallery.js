@@ -193,7 +193,7 @@ function resize() {
     gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, width, height);
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, picking.depth);
     if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
-        throw new Error("��ǰ ���ÿ� �����ӹ��۸� �ʱ�ȭ���� ���߽��ϴ�.");
+        throw new Error("작품 선택용 프레임버퍼를 초기화하지 못했습니다.");
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 }
@@ -258,10 +258,10 @@ function selectArtwork(event) {
     gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     const art = artworks.find(item => item.id === pixel[0]);
-    get("workNumber").textContent = art ? "��ǰ " + String(art.id).padStart(2, "0") : "��ǰ ����";
-    get("workTitle").textContent = art ? art.title : "��ǰ�� �����ϼ���";
+    get("workNumber").textContent = art ? "작품 " + String(art.id).padStart(2, "0") : "작품 정보";
+    get("workTitle").textContent = art ? art.title : "작품을 선택하세요";
     get("workDescription").textContent = art ? art.description
-        : "���ð� �ȿ��� ��ǰ�� Ŭ���ϸ� �̸��� ������ �� �� �־��.";
+        : "전시관 안에서 작품을 클릭하면 이름과 설명을 볼 수 있어요.";
 }
 
 function updateCamera(dt) {
@@ -292,9 +292,9 @@ function bindControls() {
     get("view").addEventListener("click", () => {
         topView = !topView;
         keys.clear();
-        get("view").textContent = topView ? "1��Ī���� ���ư���" : "ž��� ����";
+        get("view").textContent = topView ? "1인칭으로 돌아가기" : "탑뷰로 보기";
         get("view").setAttribute("aria-pressed", String(topView));
-        get("mode").textContent = topView ? "���� ���� ž��" : "1��Ī ����";
+        get("mode").textContent = topView ? "직교 투영 탑뷰" : "1인칭 관람";
         canvas.focus();
     });
     get("reset").addEventListener("click", () => {
@@ -310,7 +310,7 @@ function bindControls() {
 }
 
 async function start() {
-    if (!gl) throw new Error("�� ���������� WebGL�� ����� �� �����ϴ�.");
+    if (!gl) throw new Error("이 브라우저에서 WebGL을 사용할 수 없습니다.");
     program = createProgram();
     attributes = [["aPosition", 3, 0], ["aNormal", 3, 12], ["aUV", 2, 24]]
         .map(([name, size, offset]) => [gl.getAttribLocation(program, name), size, offset]);
